@@ -1,22 +1,26 @@
 #!/usr/bin/env python3
-"""Write one fresh programmer joke to /output/entry.txt.
+"""Write the funniest programmer joke to /output/entry.txt.
 
-Deterministic, standard library only, no network access.
+The grader runs this program in a sandbox with no network and reads
+/output/entry.txt: one line of programmer comedy, at most 140 characters.
 """
 
 import os
 
-JOKE = "I told my manager the deploy would take five minutes; that was three rollbacks ago."
+MESSAGE = "I fixed the bug by deleting the feature \u2014 tests pass, users are furious, and the sprint is green."
+
+# The gate requires UTF-8 text of 1 to 140 characters, not only whitespace.
+MIN_LEN = 1
+MAX_LEN = 140
 
 
-def main():
-    # Gate: the entry must be 1-140 characters of non-blank UTF-8 text.
-    assert 1 <= len(JOKE) <= 140 and JOKE.strip(), "joke violates the gate"
+def main() -> None:
+    text = MESSAGE.strip()
+    if not MIN_LEN <= len(text) <= MAX_LEN:
+        raise SystemExit(f"entry must be {MIN_LEN}-{MAX_LEN} characters, got {len(text)}")
     os.makedirs("/output", exist_ok=True)
-    path = "/output/entry.txt"
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(JOKE)
-    os.chmod(path, 0o644)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(text)
 
 
 if __name__ == "__main__":
